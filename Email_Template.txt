@@ -1,0 +1,31 @@
+Subject: Candidate Approval Required – AI/ML Engineer Role
+
+Please review the candidate below and select an action (Approve / Disapprove).
+
+━━━━━━━━━━━━━━━━━━━━━━━
+👤 Candidate Profile
+━━━━━━━━━━━━━━━━━━━━━━━
+Name: {{ $json.output.fullName }}
+Email: {{ $json.output.email }}
+
+🧠 AI/ML Experience:
+{{ $json.output.aiMlYearsExperience }} years
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🎓 Key Qualifications
+━━━━━━━━━━━━━━━━━━━━━━━
+{{ $json.output.notableQualifications }}
+
+━━━━━━━━━━━━━━━━━━━━━━━
+💼 Relevant Work Experience
+━━━━━━━━━━━━━━━━━━━━━━━
+{{ $json.output.notableWorkExperience }}
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🤖 AI Recommendation
+━━━━━━━━━━━━━━━━━━━━━━━
+{{ ($json.output.Recommended ? "✅ Recommended for interview" : "❌ Not recommended for interview") }}
+
+━━━━━━━━━━━━━━━━━━━━━━━
+Action Required:
+Please approve or disapprove this candidate to proceed with interview scheduling.
