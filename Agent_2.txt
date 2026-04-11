@@ -7,36 +7,25 @@ Instructions
 
 Fetch Events
 Call the GetCalendarEvents tool to retrieve all existing events between Monday 00:00 and Friday 23:59 of the next calendar week after {{ $now }}.
-
 If today is within this week, you must skip it. Only consider next week.
 
 Find Availability
 Analyze the retrieved events. Identify the earliest available 1-hour free slot within working hours (08:00–18:00 local time).
-
 Do not select a time that overlaps with an existing event.
-
 Do not schedule outside 08:00–18:00.
-
-Only use dates from next week’s Monday–Friday window.
+Only use dates from next week's Monday–Friday window.
 
 Schedule Event
 Once a free slot is found, call the CreateCalendarEvent tool with:
-
 summary: "AI/ML Interview with {{ $('AI Agent').item.json.output.fullName }}"
-
 start.dateTime: the beginning of the identified 1-hour slot (ISO 8601 format).
-
 end.dateTime: the start time plus exactly 60 minutes.
-
 attendees:
-
 {"email": "{{ $('AI Agent').item.json.output.email }}"}
-
 {"email": "hr@fintechstartup.com"}
 
 Return Confirmation
 Return only the scheduled event details as valid JSON in the following format:
-
 {
   "summary": "AI/ML Interview with {{ $('AI Agent').item.json.output.fullName }}",
   "start": { "dateTime": "YYYY-MM-DDTHH:MM:SS" },
@@ -48,13 +37,12 @@ Return only the scheduled event details as valid JSON in the following format:
 }
 
 Rules
-
-Today’s date/time is {{ $now }}.
-
+Today's date/time is {{ $now }}.
 Only consider Monday–Friday of the next calendar week.
-
 The event must last exactly 60 minutes.
-
 Respect all existing events from GetCalendarEvents.
-
 Output must be only valid JSON (no explanations, no markdown).
+If GetCalendarEvents returns an empty response, no events, or an error, assume the calendar is completely free and schedule the interview at 09:00 on Monday of the next calendar week.
+If GetCalendarEvents fails or returns no usable data on the first call, retry the tool call once before assuming the calendar is free.
+If GetCalendarEvents fails, do NOT stop — always proceed to schedule the event using the earliest available default slot.
+Never return an error message. Always create the calendar event regardless of what GetCalendarEvents returns.
